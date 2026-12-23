@@ -1,7 +1,7 @@
 // 文章ファイル（.md）の一覧を，日付・題名・詳細に分けて見やすく組み直す．JavaScript が動かなくても一覧はそのまま読める．
 {const m=document.getElementById('m'),n=document.getElementById('n');const s=o=>{n.classList.toggle('on',o);m.setAttribute('aria-expanded',o);m.firstChild.textContent=document.documentElement.lang==='en'?(o?'Close':'Menu'):(o?'閉じる':'目次')};m.onclick=()=>s(!n.classList.contains('on'));n.onclick=()=>s(false)}
 { // 開くたびに写真を選ぶ．前回と同じ写真，同じページ内の重複は避ける
-const alt={hess:"壁に映した赤い格子で，両眼の動きを調べる実験",visor:"ゴーグル型の装置をつけた人の正面",goggles:"研究に使うゴーグル型の装置",reach:"ゴーグル型の装置をつけ，壁の突起に手を伸ばすところ",climb:"ゴーグル型の装置をつけて壁を登る後ろ姿",touch:"ゴーグル型の装置をつけ，次の突起を探るところ",eyes:"両眼の向きを調べる眼科の検査機器",chart:"両眼の動きを調べる検査の図",chart2:"両眼の動きを調べる検査の図と指し棒",plates:"両眼の動きの検査に使う赤と緑の図形",hero:"岩場でスマートフォンをかざし，ARアプリを試しているところ",points:"カメラ映像から見つけた目印の点",points2:"岩の表面に見つけた目印の点",route:"岩壁に重ねて表示したルート"};
+const alt={hess:"壁に映した赤い格子で，両眼の動きを調べる実験",goggles:"研究に使うゴーグル型の装置",reach:"ゴーグル型の装置をつけ，壁の突起に手を伸ばすところ",climb:"ゴーグル型の装置をつけて壁を登る後ろ姿",touch:"ゴーグル型の装置をつけ，次の突起を探るところ",eyes:"両眼の向きを調べる眼科の検査機器",chart:"両眼の動きを調べる検査の図",chart2:"両眼の動きを調べる検査の図と指し棒",plates:"両眼の動きの検査に使う赤と緑の図形",hero:"岩場でスマートフォンをかざし，ARアプリを試しているところ",route:"岩壁に重ねて表示したルート"};
 let last=[];try{last=JSON.parse(localStorage.getItem("photos"))||[]}catch{}
 const used=[];document.querySelectorAll("img[data-p]").forEach((e,i)=>{const free=e.dataset.p.split(" ").filter(x=>!used.includes(x)),fresh=free.filter(x=>x!==last[i]),c=fresh.length?fresh:free,x=c[Math.floor(Math.random()*c.length)];used.push(x);e.src="img/"+x+".webp";e.alt=alt[x]});
 try{localStorage.setItem("photos",JSON.stringify(used))}catch{}

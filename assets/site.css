@@ -1,0 +1,123 @@
+:root{color-scheme:light;--ink:#1d1f1e;--sub:#5d625f;--line:#d9dcd8;--red:#c8371f;--g:clamp(20px,5vw,80px);--min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/2.05 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;font-feature-settings:"palt" 0;line-break:strict;text-align:justify;overflow-x:clip}
+h1,h2,h3{font-family:var(--min);font-weight:500;margin:0;letter-spacing:.08em;text-align:left;word-break:auto-phrase}
+p{margin:0}img{display:block;width:100%}ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.4em}a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+section{padding:clamp(80px,11vw,168px) var(--g) 0;max-width:1440px;margin:auto}
+h2{font-size:clamp(25px,2.5vw,34px);line-height:1.7}
+.more{display:inline-block;margin-top:28px;font-family:var(--min);letter-spacing:.06em;padding:6px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px var(--g);min-height:72px}
+header>a{font:500 21px/1.4 var(--min);letter-spacing:.14em;text-decoration:none}header>a small{font-size:13px;letter-spacing:.06em;color:var(--sub);margin-left:14px}
+nav{display:flex;gap:clamp(16px,2.2vw,34px);font-size:15px}nav a{text-decoration:none;padding:8px 0}nav a:hover{color:var(--red)}
+#m{display:none;font:500 15px/1 var(--min);background:none;border:0;color:inherit;min-width:44px;height:44px;padding:0 2px;letter-spacing:.1em}
+#m i{position:relative;width:24px;height:15px}#m i,#m i::before,#m i::after{display:block}#m i::before,#m i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .25s}
+#m i{background:linear-gradient(currentColor,currentColor) 0 50%/100% 1.5px no-repeat}#m i::before{top:0}#m i::after{bottom:0}
+#m[aria-expanded=true] i{background:none}#m[aria-expanded=true] i::before{transform:translateY(6.75px) rotate(45deg)}#m[aria-expanded=true] i::after{transform:translateY(-6.75px) rotate(-45deg)}
+@media(max-width:1100px){#m{display:flex;align-items:center;gap:12px}nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direction:column;gap:0;padding:4px var(--g) 28px;border-bottom:1px solid var(--line)}nav.on{display:flex}nav a{padding:10px 0;font:500 18px/1.8 var(--min)}}
+@media(max-width:480px){header>a small{display:block;margin:0}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60vw);align-items:stretch}
+.hero img{height:min(calc(100vh - 72px),860px);object-fit:cover;object-position:50% 45%}
+.say{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(20px,3vw,48px);padding:clamp(24px,4vw,64px) clamp(20px,3vw,48px) 40px var(--g)}
+h1{flex:none;writing-mode:vertical-rl;font-size:clamp(30px,3.3vw,50px);line-height:1.75;letter-spacing:.16em;white-space:nowrap}
+h1 span{display:inline-block;margin-inline-start:2.32em}
+.say p{text-align:left;align-self:flex-end;max-width:17em;font-size:16px}
+@media(max-width:1100px){.hero{display:block}.hero img{height:auto;aspect-ratio:1/1;max-height:72vh}.say{justify-content:space-between;padding:28px var(--g) 44px}.say p{max-width:22em}h1{font-size:clamp(28px,7.4vw,46px)}}
+
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(72px,8vw,120px) clamp(28px,6vw,96px);margin-top:clamp(40px,5vw,72px)}
+.half figure{margin:0}.half img,.half svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.half svg{background:#f3f4f2}
+h3{font-size:clamp(21px,1.9vw,27px);line-height:1.8;margin:26px 0 12px}.half p{max-width:32em}
+.eye{margin-top:clamp(88px,10vw,152px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(28px,6vw,96px);align-items:end;border-top:1px solid var(--ink);padding-top:28px}
+.eye h2 small{display:block;font:400 15px/1.8 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:var(--sub)}
+@media(max-width:700px){.half,.eye{grid-template-columns:minmax(0,1fr)}.half{gap:56px}}
+
+#hoshin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+#hoshin h2{font-size:clamp(27px,3vw,42px)}#hoshin p+p{margin-top:1.4em}#hoshin div{max-width:38em}#hoshin img{margin-top:36px}
+@media(max-width:760px){#hoshin{display:block}#hoshin div+div{margin-top:32px}}
+
+dl{margin:clamp(32px,4vw,56px) 0 0;border-top:1px solid var(--line)}dl>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--sub);font-size:15px}dd{margin:0;font:400 19px/2 var(--min);letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:0 2em}.names li,dd span,dd a{white-space:nowrap}dd a{text-decoration:none}dd a:hover,dd a:focus-visible{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px}
+@media(max-width:600px){dl>div{grid-template-columns:1fr}dd{font-size:18px;gap:0 1.5em}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(64px,7vw,112px)}
+.two li{padding:18px 0;border-bottom:1px solid var(--line);line-height:1.85;text-align:left}.two ul{margin-top:24px;border-top:1px solid var(--line)}
+time{display:block;font-size:14px;color:var(--sub)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+#basho{padding-bottom:clamp(72px,9vw,136px)}#basho p{margin-top:24px;font:400 18px/2.1 var(--min);letter-spacing:.06em;text-align:left}
+footer{border-top:1px solid var(--line);padding:32px var(--g) 48px;font-size:14px;color:var(--sub);text-align:left}
+
+/* ---- 下層ページ ---- */
+nav a[aria-current]{color:var(--red)}
+.sub{display:grid;grid-template-columns:clamp(88px,15vw,220px) minmax(0,1fr);gap:0 clamp(24px,5vw,88px);padding-top:clamp(40px,5vw,80px);padding-bottom:clamp(80px,10vw,150px)}
+.sub>h1{position:sticky;top:112px;align-self:start;writing-mode:vertical-rl;letter-spacing:.22em;font-size:clamp(30px,3.2vw,46px)}
+.body h1:first-child,.body>h1:first-of-type{display:none}
+.body h2,.body h1{font:500 clamp(21px,1.9vw,27px)/1.8 var(--min);letter-spacing:.08em;margin:clamp(72px,7vw,112px) 0 20px}
+.body>h2:first-of-type{margin-top:0}
+.body>ul{border-top:1px solid var(--line)}
+.body>ul>li{padding:26px 0;border-bottom:1px solid var(--line);text-align:left}
+.entry{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 28px}
+.entry>time{font-size:14px;line-height:2.1;color:var(--sub)}.entry .kind{display:block}
+.entry strong{display:block;font:500 18px/1.85 var(--min);letter-spacing:.05em}
+.entry p{max-width:44em}.entry .who,.entry .meta{font-size:15px;line-height:1.95}.entry .who{color:var(--sub)}
+.entry dl{margin:8px 0 0;border:0;font-size:14px;line-height:1.95;color:var(--sub)}.entry dl>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 12px;padding:0;border:0}
+.entry dt,.entry dd{font:inherit;letter-spacing:0;color:inherit}.entry dd{display:block}.entry dt{white-space:nowrap}
+.entry dd ul{display:block}.entry figure{margin:18px 0 0;max-width:230px}
+.filter{display:flex;flex-wrap:wrap;gap:2px 26px;margin:0 0 clamp(36px,4vw,60px)}
+.filter button{font:400 17px/1 var(--min);letter-spacing:.06em;color:var(--sub);background:none;border:0;border-bottom:1px solid transparent;padding:0;min-height:44px;cursor:pointer}
+.filter button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}.filter button:hover{color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0 0 clamp(36px,4vw,60px);font:400 17px/2.2 var(--min)}
+.jump a{text-decoration:none}.jump a:hover{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}.row:first-child,h1+.row{border-top:1px solid var(--line)}
+.row h2{font:400 15px/2.5 "Zen Kaku Gothic New",sans-serif!important;color:var(--sub);letter-spacing:0;margin:0!important}
+.names{display:flex;flex-wrap:wrap;gap:0 2em;font:400 19px/2 var(--min);letter-spacing:.08em}
+.names a{text-decoration:none}.names a:hover,.names a:focus-visible{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px}
+.members{margin-top:clamp(32px,4vw,56px)}
+.plain{max-width:860px;padding-top:clamp(40px,5vw,80px);padding-bottom:120px}.plain h1{writing-mode:horizontal-tb;white-space:normal;font-size:clamp(24px,2.6vw,36px);line-height:1.8;letter-spacing:.06em}.plain h2{margin:56px 0 14px}.plain p,.plain ul{margin-top:1em}.plain img{margin-top:28px;max-width:640px}.plain iframe{max-width:100%}
+.two .entry{display:block}.two .entry strong{font:inherit;letter-spacing:0;line-height:1.85}.two .entry .meta{display:none}.two .entry .who{color:inherit;font-size:16px}
+.body h1{writing-mode:horizontal-tb}.entry dd a{white-space:normal;text-decoration:underline;text-decoration-color:var(--line)}.entry dd a:hover{text-decoration-color:currentColor}.entry dd,.entry p{overflow-wrap:anywhere}.entry .meta a+a{margin-left:.9em}
+.body[data-kind=join]>h2,.body[data-kind=join]>h2:first-of-type{margin-top:clamp(64px,6vw,96px)}.body[data-kind=join] li{list-style:'・'}.body[data-kind=join] ul{padding-left:1em;margin:6px 0 0}.body[data-kind=join] ol li{list-style:decimal}[data-kind=join] .mail{margin:20px 0}
+[data-kind=join]{max-width:900px}[data-kind=join]>p{max-width:40em}[data-kind=join]>p+p{margin-top:1.2em}
+.lead{font:500 clamp(22px,2.2vw,32px)/1.9 var(--min);letter-spacing:.06em;margin-bottom:24px!important}
+.row h3{margin:0;font-size:18px;line-height:1.9;letter-spacing:.05em}.join .row,.row:has(h3){grid-template-columns:minmax(0,15em) minmax(0,1fr)}
+[data-kind=join] ol{padding-left:1.6em;margin:0}[data-kind=join] ol li{padding:8px 0 8px .4em}
+.mail{font:500 20px/1.8 var(--min);letter-spacing:.03em}
+.en{text-align:left;line-height:1.75}.en h1,.en h2,.en h3,.en header>a,.en .more,.en .mail{letter-spacing:.01em}.en main{display:block}
+.jh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(40px,8vw,140px);max-width:1440px;margin:auto;padding:clamp(48px,6vw,96px) var(--g) 0}
+.jh h1{writing-mode:horizontal-tb;font-size:clamp(46px,7vw,104px);line-height:1.1}.jh p{font:400 clamp(19px,1.7vw,24px)/1.75 var(--min);max-width:32em;margin-top:clamp(32px,4vw,64px)}
+.ja{font-family:var(--min);letter-spacing:.18em}.jh .ja{writing-mode:vertical-rl;font-size:clamp(28px,3.6vw,54px);line-height:1.75;white-space:nowrap}.jh .ja span{display:inline-block;margin-inline-start:2.36em}
+.jh figcaption{font-size:14px;color:var(--sub);margin-top:18px;line-height:1.6;max-width:13em}.jh figure{margin:0}
+.eh{display:flex;align-items:baseline;gap:22px;margin-bottom:28px}.eh .ja{font-size:17px;color:var(--red);white-space:nowrap}
+.rows{border-top:1px solid var(--line)}.rows .row,.rows .row:first-child{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(28px,6vw,96px);border-top:0;padding:24px 0}.rows h3{font-size:21px;line-height:1.6;margin:0}.rows p,.rows ul{max-width:38em;margin:0}.rows ul{padding:0}.rows li+li{margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.three figure{margin:0}.three img{aspect-ratio:4/3;object-fit:cover}.three h3{margin:18px 0 6px;font-size:21px}.three .ja{font-size:16px;color:var(--sub);display:block;margin-top:22px}.three .ja+h3{margin-top:0}
+.en main>section:last-of-type{padding-bottom:clamp(80px,10vw,150px)}
+@media(max-width:760px){.rows .row,.rows .row:first-child,.three{grid-template-columns:minmax(0,1fr)}.three{gap:44px}.jh{gap:28px 20px}.jh>div{display:contents}.jh h1{font-size:clamp(40px,12vw,64px);order:1}.jh figure{order:2}.jh p{order:3;grid-column:1/-1;margin-top:0}.jh .ja{margin-inline:auto 0}.jh figcaption{max-width:9em}.eh{flex-wrap:wrap;gap:0 18px}}
+#kuwawaru p{max-width:38em;margin-top:22px}#kuwawaru .more+.more{margin-left:2.2em}
+@media(max-width:760px){.row:has(h3){grid-template-columns:minmax(0,1fr)}}
+.body>.total{font:500 20px/1.6 var(--min);letter-spacing:.06em;max-width:none;margin:0 0 clamp(48px,5vw,80px)}.total b{font-weight:500;font-size:clamp(60px,7.4vw,112px);line-height:1.1;letter-spacing:.01em;margin:0 .12em 0 .3em;color:var(--red)}.total small{font:14px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:1.2em;letter-spacing:0}.total~h2:first-of-type{margin-top:0}
+@media(max-width:760px){.total span{display:block}.total b{margin-left:0}}
+/* ---- 読み物のページ ---- */
+.art{max-width:1440px;margin:auto;padding:clamp(40px,5vw,80px) var(--g) clamp(80px,10vw,150px)}
+.ah{all:unset;display:grid;grid-template-columns:clamp(0px,24vw,346px) auto;justify-content:start;direction:ltr;margin-bottom:clamp(56px,6vw,96px)}
+.ah h1{writing-mode:vertical-rl;white-space:pre-line;font-size:clamp(28px,3.2vw,46px);line-height:1.8;letter-spacing:.14em}
+.ah h1{order:2}.ah>div{align-self:end;padding-right:clamp(20px,3vw,48px)}.ah p{font:500 clamp(18px,1.5vw,22px)/2 var(--min);letter-spacing:.05em}.ah time{font-size:14px;color:var(--sub);margin-bottom:10px}
+.art>p,.art>h2,.art>ul,.art>ol,.art>.more{margin-left:clamp(0px,24vw,346px)}
+.art>p,.art>ul,.art>ol{max-width:40em;margin-top:1.5em;text-align:left}.art>h2{font-size:clamp(21px,1.9vw,27px);margin-top:clamp(64px,6vw,96px);margin-bottom:0}
+.art>.more{margin-top:56px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,6vw,96px) clamp(28px,6vw,96px);margin-top:clamp(40px,4vw,64px)}.works figure{margin:0}.works img{width:100%;aspect-ratio:4/3;object-fit:cover}.works h3{margin:22px 0 8px;font-size:clamp(20px,1.7vw,24px)}.works p{max-width:34em}
+.works .next{font-size:15px;line-height:1.9;color:var(--sub);margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2em}.works .next b{font:500 15px/1.9 var(--min);color:var(--red);letter-spacing:.06em}
+@media(max-width:700px){.works{grid-template-columns:minmax(0,1fr)}}
+.art .steps{list-style:none;counter-reset:s;padding:0;border-top:1px solid var(--line);max-width:46em}.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:0 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}.steps li:before{content:counter(s,cjk-ideographic);font:500 20px/1.6 var(--min);color:var(--red)}.steps em{font:400 15px/1.8 var(--min);color:var(--sub);letter-spacing:.06em}
+.art .pics.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.tri figure{margin:0}.art .pics.tri img{height:auto}.tri figcaption{font:400 16px/1.8 var(--min);margin-top:12px;letter-spacing:.06em}
+.body[data-kind=lectures]>.row{border-top:1px solid var(--line)}.body[data-kind=lectures] h3{font-size:22px}.body[data-kind=lectures] h3 a{text-decoration:none}.body[data-kind=lectures] h3 a:hover{text-decoration:underline;text-decoration-thickness:1px}.art .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:clamp(48px,5vw,80px) 0}.art .pics.one{grid-template-columns:minmax(0,1fr)}
+.art .pics img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}.art .pics.pair{grid-template-columns:75fr 141fr}.art .pics.pair img{aspect-ratio:auto;height:auto}.art>ul:not(.points){list-style:'・';padding-left:1em}.art .pics .fit{object-fit:contain;background:#f3f4f2}.art .pics.one img{aspect-ratio:16/8}
+.art .points{list-style:none;padding:0;border-top:1px solid var(--line)}.art .points li{display:grid;grid-template-columns:5em 1fr;padding:18px 0;border-bottom:1px solid var(--line)}.art .points b{font:500 22px/1.5 var(--min);color:var(--red)}
+.art .points b small{font-size:14px;margin-left:.2em}.art .films{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,48px);margin:32px 0 0 clamp(0px,24vw,346px)}.films iframe{width:min(315px,100%);aspect-ratio:9/16;height:auto;border:0;background:#f3f4f2}
+@media(max-width:760px){.ah{grid-template-columns:minmax(0,1fr) auto}.ah h1{font-size:26px}.ah p{font-size:16px}.art>p,.art>h2,.art>ul,.art>ol,.art>.more,.art .films{margin-left:0}.art .pics,.art .pics.pair,.art .pics.tri{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:2em minmax(0,1fr)}.steps em{grid-column:2}.art .pics.one img{aspect-ratio:4/3}}
+[hidden]{display:none!important}
+@media(max-width:760px){.sub{display:block}.sub>h1{position:static;writing-mode:horizontal-tb;margin-bottom:36px}.entry,.row{grid-template-columns:minmax(0,1fr)}.entry>time{line-height:1.8}.entry .kind{display:inline;margin-left:1em}.row h2{line-height:1.8!important}.names{font-size:18px;gap:0 1.5em}}

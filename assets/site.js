@@ -44,7 +44,7 @@ document.querySelectorAll("[data-kind]").forEach(b=>{const k=b.dataset.kind;
     const r=el("div","row");h.before(r);h.textContent=h.textContent.replace(/\s*[（(]\d+名[)）]/,"");r.append(h,u)});return}
   if(k==="join"){b.querySelectorAll(":scope>h3").forEach(h=>{const r=el("div","row"),d=el("div");h.before(r);let n=r.nextSibling.nextSibling;while(n&&!/^H[23]$/.test(n.nodeName)){const x=n.nextSibling;d.append(n);n=x}r.append(h,d)});return}
   const lis=[...b.querySelectorAll(":scope>ul>li")];lis.forEach(k==="activities"?activity:entry);
-  if(k==="grants"){let sum=0,n=0;for(const l of lis){const w=l.querySelector(".who"),y=l.querySelector(".meta")?.textContent.match(/([\d,]+)円/);if(w&&y&&!w.textContent.includes("池田")){sum+=+y[1].replace(/,/g,"");n++}}
+  if(k==="grants"){let sum=0,n=0;for(const l of lis){const w=l.querySelector(".who"),y=l.querySelector(".meta")?.textContent.match(/([\d,]+)円/);if(w&&y&&!w.textContent.includes("池田")){sum+=+y[1].replace(/,/g,"");n+=+(l.textContent.match(/×(\d+)名/)?.[1]||1)}}
     if(n){const f=el("p","total",el("span","","学生が獲得した資金"),el("b","",(sum/10000).toLocaleString("ja-JP")),"万円",el("small","",n+"件の合計"));b.prepend(f)}}
   const hs=[...b.querySelectorAll(":scope>h2")];
   if(k==="activities"){const f=el("div","filter"),names=["すべて","学会・研究会","実験","高大連携・公開行事","取材・動画","懇親","その他"].filter(n=>n==="すべて"||lis.some(l=>l.dataset.k===n));

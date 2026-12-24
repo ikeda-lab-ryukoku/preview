@@ -6,6 +6,11 @@ let last=[];try{last=JSON.parse(localStorage.getItem("photos"))||[]}catch{}
 const used=[];document.querySelectorAll("img[data-p]").forEach((e,i)=>{const free=e.dataset.p.split(" ").filter(x=>!used.includes(x)),fresh=free.filter(x=>x!==last[i]),c=fresh.length?fresh:free,x=c[Math.floor(Math.random()*c.length)];used.push(x);e.src="img/"+x+".webp";e.alt=alt[x]});
 try{localStorage.setItem("photos",JSON.stringify(used))}catch{}
 }
+{ // 学生作品の短い動画：画面に入ったときだけ，音なしで繰り返し流す．動きを減らす設定の人には操作ボタンを出す
+const v=[...document.querySelectorAll("video.ef")];
+if(v.length){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)v.forEach(x=>x.controls=true);
+else{const o=new IntersectionObserver(r=>r.forEach(e=>{const x=e.target;if(e.isIntersecting)x.play().catch(e=>{if(e.name==="NotAllowedError")x.controls=true});else x.pause()}),{threshold:.35});v.forEach(x=>o.observe(x))}}
+}
 {
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e};
 const RANGE=/^\s*(\d{4})\/(\d+(?:\/\d+)?(?:(?:\s?[-〜~]\s?|\s?[,，]\s?)\d+(?:\/\d+)?)*)[\s　]*/;
